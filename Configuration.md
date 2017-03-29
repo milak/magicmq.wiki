@@ -1,6 +1,7 @@
 MagiqMQ needs only one JSON configuration file :
-<code json>
-{
+
+
+`{
 	"Version": "0.1", // the version of the configuration file usefull for change of version. It is automatic updated
 	"Topics": [ // list of topics managed
 		{
@@ -60,4 +61,4 @@ MagiqMQ needs only one JSON configuration file :
 		}
 	]
 }
-</code>
+`
