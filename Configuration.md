@@ -14,17 +14,39 @@ MagiqMQ needs only one JSON configuration file :
 				},
 				{
 					"Name": "MaxItemSize",
-					"Value": "100Mo" // a number and a unit, by default, no limitation
+					"Value": "100Mo" // a number and a unit (Ko, Mo, Go), by default, no limitation
 				},
 				{
 					"Name": "MaxRamItemSize",
-					"Value": "10Mo" // a number and a unit, by default, 10Mo
+					"Value": "10Mo" // a number and a unit (Ko, Mo, Go), by default, 10Mo
+				},
+				{
+					"Name": "Distributed",
+					"Value": "NO" // is the topic distributed ? by default NO, possible values : NO, 2, 3, ..., 10%, 50%, ...%, ALL
 				}
 			]
 		},
 		{
 			"Name": "urgent-topic",
-			"Type": "SIMPLE"
+			"Type": "SIMPLE",
+			"Parameters": [
+				{
+					"Name": "Store", // the way the item are stored
+					"Value": "FS" // can be FS : allways stored in file system, RAM : allways stored in memory, or SWAP : stored in memory when item size < MaxRamItemSize, in File System when size > MaxRamItemSize. Nb : only FS is restored
+				},
+				{
+					"Name": "MaxItemSize",
+					"Value": "100Mo" // a number and a unit (Ko, Mo, Go), by default, no limitation
+				},
+				{
+					"Name": "MaxRamItemSize",
+					"Value": "10Mo" // a number and a unit (Ko, Mo, Go), by default, 10Mo
+				},
+				{
+					"Name": "Distributed",
+					"Value": "NO" // is the topic distributed ? by default NO, possible values : NO, 2, 3, ..., 10%, 50%, ...%, ALL
+				}
+			]
 		},
 		{
 			"Name": "topic",
@@ -33,7 +55,12 @@ MagiqMQ needs only one JSON configuration file :
 				"urgent-topic",
 				"normal-topic"
 			],
-			"Strategy": "ORDERED"
+			"Parameters": [
+				{
+					"Name": "Strategy", // the strategy to browse the topics
+					"Value": "ORDERED" // can be : ORDERED, ROUND-ROBIN
+				} // no other parameter supported
+			]			
 		}
 	],
 	"Services": [
