@@ -28,6 +28,10 @@ MagiqMQ needs only one JSON configuration file :
 					"Value": "NO" // is the topic distributed ? by default NO, possible values : NO, 2, 3, ..., 10%, 50%, ...%, ALL
 				},
 				{
+					"Name": "DistributionStrategy",
+					"Value": "AT_LEAST_ONCE" // the distribution strategy, possible values : AT_LEAST_ONCE, AT_MOST_ONCE or EXACTLY_ONCE
+				},
+				{
 					"Name": "TimeToLive",
 					"Value": "unlimited" // the time to live for an item in the topic, by default 'unlimited'. The value can be '1 second' for 1 second, '1 hour' for 1 hour, '15 minutes' for 15 minutes, etc.
 				}
