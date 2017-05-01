@@ -20,11 +20,11 @@ MagiqMQ needs only one JSON configuration file :
 					"Value": "100Mo" // a number and a unit (Ko, Mo, Go), by default, no limitation
 				},
 				{
-					"Name": "MaxItemCount",
+					"Name": "MaxItemCount", // the maximum number the topic can hold
 					"Value": "100" // a number, by default, no limitation
 				},
 				{
-					"Name": "MaxRamItemSize",
+					"Name": "MaxRamItemSize", // the maximum an item content can be stored in RAM, the property is linked to SWAP store value
 					"Value": "10Mo" // a number and a unit (Ko, Mo, Go), by default, 10Mo
 				},
 				{
