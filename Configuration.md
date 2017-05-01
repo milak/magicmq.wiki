@@ -20,6 +20,10 @@ MagiqMQ needs only one JSON configuration file :
 					"Value": "100Mo" // a number and a unit (Ko, Mo, Go), by default, no limitation
 				},
 				{
+					"Name": "MaxItemCount",
+					"Value": "100" // a number, by default, no limitation
+				},
+				{
 					"Name": "MaxRamItemSize",
 					"Value": "10Mo" // a number and a unit (Ko, Mo, Go), by default, 10Mo
 				},
@@ -33,7 +37,7 @@ MagiqMQ needs only one JSON configuration file :
 				},
 				{
 					"Name": "TimeToLive",
-					"Value": "unlimited" // the time to live for an item in the topic, by default 'unlimited'. The value can be '1 second' for 1 second, '1 hour' for 1 hour, '15 minutes' for 15 minutes, etc.
+					"Value": "unlimited" // the time to live for an item in the topic, by default 'unlimited'. The value can be a possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300ms", "-1.5h" or "2h45m". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". 
 				}
 			]
 		},
